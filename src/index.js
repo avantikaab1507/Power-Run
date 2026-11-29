@@ -2,7 +2,7 @@
 // No dependencies. Pure maths, verified device data in ../data/
 //
 // Runtime formula used across Watt & Hour research:
-//   usableWh = capacityWh * depthOfDischarge (0.9) * inverterEfficiency (0.85)
+//   usableWh = capacityWh * depthOfDischarge (default 1.0) * inverterEfficiency (0.85)
 //   runtimeHours = usableWh / loadWatts
 //   A device can run only if its surge watts <= station surge watts.
 
