@@ -21,7 +21,7 @@ verdict(getStation('river-3'), getDevice('cpap-heated'));
 Every "how long will it run?" calculator online is a closed widget on one site, with hidden numbers. PowerRun is the opposite:
 
 - **Open data:** every device and station is a JSON file you can inspect, correct, and extend — `data/devices.json`, `data/stations.json`
-- **Honest maths:** usable Wh = capacity × 0.9 depth-of-discharge × 0.85 inverter efficiency. Surge is checked first — a station can have plenty of Wh and still trip on startup.
+- **Honest maths:** usable Wh = capacity × 1.0 depth-of-discharge × 0.85 inverter efficiency (depth-of-discharge is an option you can lower to reserve capacity). Surge is checked first — a station can have plenty of Wh and still trip on startup.
 - **Verified where it matters:** CPAP figures come from Watt & Hour's published CPAP research. Where a figure is *not* settled (e.g. sump-pump running watts vary by model), the data says so instead of pretending.
 - **Zero dependencies, embeddable anywhere:** a website, a CLI, a home-assistant automation, an RV app.
 
@@ -33,10 +33,10 @@ npm install powerrun
 ```
 
 ```js
-const { runtimeHours, smallestStationFor, getDevice } = require('powerrun');
+const { runtimeHours, smallestStationFor, getDevice, getStation } = require('powerrun');
 
 runtimeHours(getStation('f3800'), getDevice('furnace-blower-psc'));
-// ~5.9h at 500W
+// ~6.5h at 500W
 
 smallestStationFor(getDevice('cpap-heated'), 8);
 // -> C1000 Gen 2, the smallest station that survives a full heated night
