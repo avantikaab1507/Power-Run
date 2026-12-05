@@ -54,6 +54,10 @@ This is the part that needs you. The engine is 50 lines. The *value* is the data
 
 Every device needs: `runningW`, `surgeW`, and a `notes`/`source` explaining where the number came from. No source, no merge.
 
+## Real measured runtimes — RealRun
+
+PowerRun calculates what a station *should* run. [RealRun](https://github.com/zazikhan/realrun) records what it *did* run — real runtimes measured by owners, one file per test. Add your run there (one file, 5 minutes, no code) and join the leaderboard.
+
 ## Contributing
 
 Read `CONTRIBUTING.md`. Good first issues are labelled `good first issue` — adding one device or one station is a perfect first PR.
