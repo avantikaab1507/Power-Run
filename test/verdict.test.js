@@ -10,3 +10,12 @@ test('verdict: furnace blower (500W, 2000W surge) on F3800 runs 6.5h', () => {
   assert.equal(result.nights8h, 0.8);
   assert.equal(result.reason, 'Fails a full 8h night — only 6.5h.');
 });
+
+test('verdict: dry CPAP (30W) on RIVER 3 runs 6.9h', () => {
+  // 245Wh * 1.0 DoD * 0.85 inverter efficiency / 30W = 6.94h -> 6.9h
+  const result = verdict(getStation('river-3'), getDevice('cpap-dry'));
+  assert.equal(result.canRun, true);
+  assert.equal(result.runtimeHours, 6.9);
+  assert.equal(result.nights8h, 0.9);
+  assert.equal(result.reason, 'Fails a full 8h night — only 6.9h.');
+});
