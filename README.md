@@ -22,7 +22,7 @@ Every "how long will it run?" calculator online is a closed widget on one site, 
 
 - **Open data:** every device and station is a JSON file you can inspect, correct, and extend — `data/devices.json`, `data/stations.json`
 - **Honest maths:** usable Wh = capacity × 1.0 depth-of-discharge × 0.85 inverter efficiency (depth-of-discharge is an option you can lower to reserve capacity). Surge is checked first — a station can have plenty of Wh and still trip on startup.
-- **Verified where it matters:** CPAP figures come from Watt & Hour's published CPAP research. Where a figure is *not* settled (e.g. sump-pump running watts vary by model), the data says so instead of pretending.
+- **Verified where it matters:** CPAP figures come from [Watt & Hour's published CPAP research](https://wattandhour.com/cpap-battery-backup/). Where a figure is *not* settled (e.g. sump-pump running watts vary by model), the data says so instead of pretending.
 - **Zero dependencies, embeddable anywhere:** a website, a CLI, a home-assistant automation, an RV app.
 
 ## Install / use
